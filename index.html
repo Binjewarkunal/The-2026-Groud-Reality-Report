@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 2026 Ground Reality Report — Kunal Binjewar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #F7F4EF;
+  --paper:    #FDFCF9;
+  --ink:      #0F0D0A;
+  --ink2:     #2A2520;
+  --mid:      #6B6358;
+  --muted:    #A09890;
+  --line:     #DDD8CF;
+  --red:      #C8301A;
+  --red2:     #E8503A;
+  --red-bg:   #FBF0EE;
+  --teal:     #0D6B5E;
+  --teal-bg:  #E4F2F0;
+  --amber:    #B87010;
+  --amber-bg: #FBF3E3;
+  --black:    #0A0806;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;}
+
+/* COVER */
+.cover{min-height:100vh;background:var(--black);display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden;}
+.cover-dot-grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;}
+.cover-glow{position:absolute;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(200,48,26,0.18) 0%,transparent 65%);pointer-events:none;}
+.cover-glow2{position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(13,107,94,0.12) 0%,transparent 65%);pointer-events:none;}
+.cover-top{padding:28px 56px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;border-bottom:1px solid rgba(255,255,255,0.06);}
+.cv-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:rgba(255,255,255,0.5);}
+.cv-badge{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--red2);border:1px solid rgba(200,48,26,0.4);padding:5px 14px;border-radius:2px;font-weight:600;}
+.cover-main{display:flex;flex-direction:column;justify-content:flex-end;padding:64px 56px;position:relative;z-index:2;}
+.cv-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.cv-eyebrow-line{width:40px;height:1px;background:var(--red);}
+.cv-eyebrow span{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--red2);font-weight:600;}
+.cover-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,14vw,180px);line-height:0.9;color:#fff;letter-spacing:2px;margin-bottom:4px;}
+.cover-h1 .accent{color:var(--red2);}
+.cover-desc{font-family:'DM Serif Display',serif;font-size:clamp(16px,2.2vw,22px);font-style:italic;color:rgba(255,255,255,0.38);max-width:540px;line-height:1.5;margin-top:20px;margin-bottom:52px;}
+.cover-3stats{display:flex;gap:0;border:1px solid rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;max-width:600px;}
+.cstat{flex:1;padding:20px 24px;border-right:1px solid rgba(255,255,255,0.08);}
+.cstat:last-child{border-right:none;}
+.cstat-n{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--red2);display:block;line-height:1;margin-bottom:4px;letter-spacing:1px;}
+.cstat-l{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.28);line-height:1.4;}
+.cover-bottom{padding:18px 56px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;flex-wrap:wrap;gap:8px;}
+.cover-bottom p{font-size:11px;color:rgba(255,255,255,0.18);letter-spacing:1px;}
+
+/* RED STATEMENT */
+.statement{background:var(--red);padding:64px 56px;position:relative;overflow:hidden;}
+.st-bg-text{position:absolute;right:-20px;top:-30px;font-family:'Bebas Neue',sans-serif;font-size:260px;color:rgba(0,0,0,0.07);line-height:1;pointer-events:none;letter-spacing:-4px;}
+.st-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(0,0,0,0.35);font-weight:700;margin-bottom:18px;}
+.st-quote{font-family:'DM Serif Display',serif;font-size:clamp(22px,3.5vw,36px);color:#fff;line-height:1.5;max-width:740px;position:relative;z-index:1;}
+.st-quote strong{font-style:italic;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;}
+
+/* NAV STRIP */
+.nav-strip{background:var(--ink);padding:0 56px;display:flex;gap:0;overflow-x:auto;}
+.nav-item{padding:16px 24px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,0.3);white-space:nowrap;border-right:1px solid rgba(255,255,255,0.06);transition:color 0.2s;}
+.nav-item:first-child{color:var(--red2);}
+
+/* PAGE */
+.page{max-width:980px;margin:0 auto;padding:80px 56px;}
+.section{margin-bottom:96px;}
+
+/* SECTION HEADER */
+.sh{display:grid;grid-template-columns:72px 1fr;gap:0;margin-bottom:48px;padding-bottom:28px;border-bottom:2px solid var(--ink);}
+.sh-n{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--ink);opacity:0.12;padding-top:4px;}
+.sh-t{}
+.sh-eye{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:7px;}
+.sh-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,46px);color:var(--ink);line-height:1.1;letter-spacing:-0.5px;}
+
+/* LEAD PARA */
+.lead{font-size:16px;color:var(--ink2);line-height:1.85;margin-bottom:28px;max-width:700px;}
+.lead strong{color:var(--ink);font-weight:600;}
+
+/* DATA NUMBERS ROW */
+.dnrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0;}
+.dn{border-radius:4px;padding:24px 20px;position:relative;overflow:hidden;}
+.dn::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;}
+.dn.r{background:var(--red-bg);border:1px solid #EDCAC4;}.dn.r::before{background:var(--red);}
+.dn.t{background:var(--teal-bg);border:1px solid #A8D8D2;}.dn.t::before{background:var(--teal);}
+.dn.a{background:var(--amber-bg);border:1px solid #E8C880;}.dn.a::before{background:var(--amber);}
+.dn.k{background:var(--paper);border:1px solid var(--line);}.dn.k::before{background:var(--ink);}
+.dn-n{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;display:block;margin-bottom:5px;letter-spacing:1px;}
+.dn.r .dn-n{color:var(--red);}.dn.t .dn-n{color:var(--teal);}.dn.a .dn-n{color:var(--amber);}.dn.k .dn-n{color:var(--ink);}
+.dn-l{font-size:11px;color:var(--mid);line-height:1.4;font-weight:500;}
+
+/* PULL QUOTE */
+.pq{padding:24px 28px;margin:32px 0;border-radius:0 4px 4px 0;}
+.pq.r{border-left:4px solid var(--red);background:var(--red-bg);}
+.pq.t{border-left:4px solid var(--teal);background:var(--teal-bg);}
+.pq.a{border-left:4px solid var(--amber);background:var(--amber-bg);}
+.pq.k{border-left:4px solid var(--ink);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ink);}
+.pq p{font-family:'DM Serif Display',serif;font-size:clamp(16px,2vw,20px);font-style:italic;color:var(--ink2);line-height:1.6;}
+.pq p strong{color:var(--ink);font-style:normal;font-weight:600;}
+
+/* THEN/NOW */
+.tn{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:32px 0;}
+.tn-side{padding:28px;}
+.tn-side.then{background:var(--paper);}
+.tn-side.now{background:var(--ink);}
+.tn-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.tn-side.then .tn-tag{color:var(--muted);}
+.tn-side.now .tn-tag{color:rgba(255,255,255,0.35);}
+.tn-tag::before{content:'';width:20px;height:1px;}
+.tn-side.then .tn-tag::before{background:var(--muted);}
+.tn-side.now .tn-tag::before{background:rgba(255,255,255,0.2);}
+.tn-head{font-family:'DM Serif Display',serif;font-size:clamp(18px,2.5vw,24px);line-height:1.2;margin-bottom:10px;}
+.tn-side.then .tn-head{color:var(--ink);}
+.tn-side.now .tn-head{color:#fff;}
+.tn-sub{font-size:13px;font-style:italic;margin-bottom:16px;line-height:1.4;}
+.tn-side.then .tn-sub{color:var(--mid);}
+.tn-side.now .tn-sub{color:rgba(255,255,255,0.35);}
+.tn-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.tn-list li{font-size:13px;padding-left:16px;position:relative;line-height:1.5;}
+.tn-list li::before{content:'—';position:absolute;left:0;font-size:11px;}
+.tn-side.then .tn-list li{color:var(--ink2);}
+.tn-side.then .tn-list li::before{color:var(--muted);}
+.tn-side.now .tn-list li{color:rgba(255,255,255,0.55);}
+.tn-side.now .tn-list li::before{color:var(--red2);}
+
+/* SHIFT CARDS */
+.shifts{display:flex;flex-direction:column;gap:40px;}
+.shift{display:grid;grid-template-columns:80px 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+.shift-n{display:flex;align-items:flex-start;justify-content:center;padding-top:32px;}
+.shift-n span{font-family:'Bebas Neue',sans-serif;font-size:28px;color:rgba(255,255,255,0.25);}
+.shift:nth-child(1) .shift-n{background:var(--red);}
+.shift:nth-child(1) .shift-n span{color:rgba(255,255,255,0.4);}
+.shift:nth-child(2) .shift-n{background:var(--teal);}
+.shift:nth-child(2) .shift-n span{color:rgba(255,255,255,0.4);}
+.shift:nth-child(3) .shift-n{background:var(--ink);}
+.shift-c{padding:32px 36px;background:var(--paper);}
+.shift-eye{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px;}
+.shift-title{font-family:'DM Serif Display',serif;font-size:clamp(22px,3vw,32px);color:var(--ink);line-height:1.15;margin-bottom:16px;letter-spacing:-0.5px;}
+.shift-title em{font-style:italic;color:var(--red);}
+.shift:nth-child(2) .shift-title em{color:var(--teal);}
+.shift-body{font-size:14px;color:var(--ink2);line-height:1.8;margin-bottom:16px;}
+.shift-body strong{color:var(--ink);font-weight:600;}
+
+/* BULLET LIST */
+.blist{list-style:none;display:flex;flex-direction:column;gap:11px;margin:16px 0;}
+.blist li{font-size:14px;color:var(--ink2);padding-left:22px;position:relative;line-height:1.65;}
+.blist li::before{position:absolute;left:0;font-size:11px;top:3px;font-weight:700;}
+.blist.r li::before{content:'↗';color:var(--red);}
+.blist.t li::before{content:'→';color:var(--teal);}
+.blist.a li::before{content:'◆';font-size:8px;color:var(--amber);top:6px;}
+.blist li strong{color:var(--ink);font-weight:600;}
+
+/* TWO COL CARDS */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;}
+.card{border:1px solid var(--line);border-radius:6px;padding:24px;}
+.card h4{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);margin-bottom:10px;line-height:1.2;}
+.card p{font-size:13px;color:var(--mid);line-height:1.65;}
+.card.dark{background:var(--red-bg);border-color:#EDCAC4;}
+.card.bright{background:var(--teal);border-color:var(--teal);}
+.card.bright h4{color:#fff;}.card.bright p{color:rgba(255,255,255,0.65);}
+
+/* MICRO MNC */
+.micro-def{background:var(--ink);border-radius:6px;padding:32px 36px;margin:20px 0;}
+.micro-def .md-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.25);font-weight:700;margin-bottom:14px;}
+.micro-def p{font-family:'DM Serif Display',serif;font-size:clamp(17px,2.3vw,22px);font-style:italic;color:rgba(255,255,255,0.8);line-height:1.65;}
+.micro-def p strong{color:var(--amber);font-style:normal;}
+
+/* PLAYBOOK */
+.pb3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:32px;}
+.pb-col{border-right:1px solid var(--line);}
+.pb-col:last-child{border-right:none;}
+.pb-head{padding:18px 22px;}
+.pb-col:nth-child(1) .pb-head{background:var(--ink);}
+.pb-col:nth-child(2) .pb-head{background:var(--teal);}
+.pb-col:nth-child(3) .pb-head{background:var(--red);}
+.pb-head span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:3px;font-weight:600;}
+.pb-head h4{font-family:'DM Serif Display',serif;font-size:18px;color:#fff;line-height:1.2;}
+.pb-body{padding:22px;background:var(--paper);}
+.pb-body ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.pb-body ul li{font-size:13px;color:var(--ink2);padding-left:14px;position:relative;line-height:1.55;}
+.pb-body ul li::before{content:'·';position:absolute;left:0;font-size:16px;line-height:1;color:var(--muted);}
+.pb-body ul li strong{color:var(--ink);font-weight:600;}
+
+/* OIL VISUAL */
+.oil-compare{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:28px 0;border-radius:6px;overflow:hidden;border:1px solid var(--line);}
+.oil-col{padding:28px;text-align:center;}
+.oil-col.then{background:var(--paper);}
+.oil-col.now{background:var(--ink);}
+.oil-year{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:12px;display:block;}
+.oil-col.then .oil-year{color:var(--muted);}
+.oil-col.now .oil-year{color:rgba(255,255,255,0.3);}
+.oil-price{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,72px);line-height:1;display:block;letter-spacing:1px;}
+.oil-col.then .oil-price{color:var(--ink);}
+.oil-col.now .oil-price{color:var(--red2);}
+.oil-label{font-size:12px;margin-top:8px;display:block;}
+.oil-col.then .oil-label{color:var(--mid);}
+.oil-col.now .oil-label{color:rgba(255,255,255,0.35);}
+.oil-arrow{display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--red);background:var(--red-bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px;letter-spacing:2px;grid-column:1/-1;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--line);margin-bottom:96px;}
+
+/* INDIA BOX */
+.india-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;}
+.ig-card{border-radius:6px;padding:28px;border:1px solid var(--line);}
+.ig-card.bright{background:var(--teal);}
+.ig-card.warn{background:var(--red-bg);border-color:#EDCAC4;}
+.ig-card .ig-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:14px;display:block;}
+.ig-card.bright .ig-label{color:rgba(255,255,255,0.4);}
+.ig-card.warn .ig-label{color:var(--red);}
+.ig-stat{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;display:block;margin-bottom:6px;letter-spacing:1px;}
+.ig-card.bright .ig-stat{color:#fff;}
+.ig-card.warn .ig-stat{color:var(--red);}
+.ig-card .ig-sub{font-size:13px;line-height:1.55;}
+.ig-card.bright .ig-sub{color:rgba(255,255,255,0.65);}
+.ig-card.warn .ig-sub{color:var(--ink2);}
+
+/* CLOSING */
+.closing{background:var(--ink);padding:80px 56px;position:relative;overflow:hidden;}
+.cl-grid-text{position:absolute;bottom:-60px;right:-20px;font-family:'Bebas Neue',sans-serif;font-size:280px;color:rgba(255,255,255,0.02);line-height:1;letter-spacing:-8px;pointer-events:none;}
+.cl-inner{max-width:700px;position:relative;z-index:1;}
+.cl-eye{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--red2);font-weight:700;margin-bottom:20px;}
+.cl-title{font-family:'DM Serif Display',serif;font-size:clamp(32px,5vw,56px);color:#fff;line-height:1.1;letter-spacing:-1px;margin-bottom:28px;}
+.cl-title em{font-style:italic;color:rgba(255,255,255,0.3);}
+.cl-body{font-size:15px;color:rgba(255,255,255,0.5);line-height:1.85;margin-bottom:18px;}
+.cl-body strong{color:rgba(255,255,255,0.8);font-weight:600;}
+.cl-sig{margin-top:52px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;}
+.sig-name{font-family:'DM Serif Display',serif;font-size:28px;color:#fff;display:block;}
+.sig-role{font-size:11px;color:rgba(255,255,255,0.28);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;}
+.sig-date{font-size:11px;color:rgba(255,255,255,0.18);letter-spacing:2px;text-transform:uppercase;text-align:right;}
+.cl-bar{height:3px;background:linear-gradient(90deg,var(--red),var(--teal));position:absolute;top:0;left:0;right:0;}
+
+/* FOOTER */
+footer{background:#060504;padding:20px 56px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+footer p{font-size:11px;color:rgba(255,255,255,0.12);letter-spacing:1px;}
+footer .f-name{font-family:'Bebas Neue',sans-serif;font-size:16px;color:rgba(255,255,255,0.25);letter-spacing:2px;}
+
+@media(max-width:768px){
+  .cover-top,.cover-main,.cover-bottom,.statement,.closing{padding-left:28px;padding-right:28px;}
+  .nav-strip{padding:0 28px;}
+  .page{padding:56px 28px;}
+  .cover-3stats,.dnrow{flex-direction:column;display:flex;}
+  .tn,.twocol,.india-grid,.oil-compare,.pb3{grid-template-columns:1fr;}
+  .oil-arrow{grid-column:auto;}
+  .shift{grid-template-columns:56px 1fr;}
+  footer{padding:16px 28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-dot-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-glow2"></div>
+  <div class="cover-top">
+    <div class="cv-logo">Kunal Binjewar</div>
+    <div class="cv-badge">GTM Case Study · May 2026</div>
+  </div>
+  <div class="cover-main">
+    <div class="cv-eyebrow"><div class="cv-eyebrow-line"></div><span>Original Research</span></div>
+    <div class="cover-h1">THE<br>2026<br><span class="accent">GROUND</span><br>REALITY</div>
+    <p class="cover-desc">A GTM Strategist's analysis of the global macro shift, AI disruption &amp; the new rules of selling in a fractured world.</p>
+    <div class="cover-3stats">
+      <div class="cstat"><span class="cstat-n">3.1%</span><span class="cstat-l">Global GDP<br>IMF 2026</span></div>
+      <div class="cstat"><span class="cstat-n">92K+</span><span class="cstat-l">Tech Jobs Lost<br>Jan–May 2026</span></div>
+      <div class="cstat"><span class="cstat-n">$700B</span><span class="cstat-l">AI Infrastructure<br>Spend 2026</span></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <p>May 2026 · Original Research &amp; GTM Analysis</p>
+    <p>Kunal Binjewar — GTM Strategist &amp; Consultant</p>
+  </div>
+</div>
+
+<!-- STATEMENT -->
+<div class="statement">
+  <div class="st-bg-text">"</div>
+  <div class="st-label">The Central Argument</div>
+  <blockquote class="st-quote">This is not just an economic cycle. It is a <strong>permanent restructuring</strong> — and the people who understand this shift today will be the ones leading tomorrow's market.</blockquote>
+</div>
+
+<!-- NAV STRIP -->
+<div class="nav-strip">
+  <div class="nav-item">01 — Economy</div>
+  <div class="nav-item">02 — Energy</div>
+  <div class="nav-item">03 — Layoffs</div>
+  <div class="nav-item">04 — India</div>
+  <div class="nav-item">05 — GTM Shifts</div>
+  <div class="nav-item">06 — Playbook</div>
+</div>
+
+<!-- BODY -->
+<div class="page">
+
+  <!-- CONTEXT -->
+  <div class="section">
+    <div class="sh">
+      <div class="sh-n">00</div>
+      <div class="sh-t">
+        <div class="sh-eye">Context</div>
+        <h2 class="sh-title">Why This Report Exists</h2>
+      </div>
+    </div>
+    <p class="lead">The last 18 months weren't just another rough patch. Three separate forces — rising interest rates, an energy supply shock, and AI-driven labour restructuring — collided simultaneously. The result isn't a temporary dip. It is a new floor.</p>
+    <p class="lead">This report does three things at once: explains the macro reality through real numbers, translates that into GTM implications, and gives a direct read on what actually works in today's market — and what doesn't.</p>
+    <div class="pq k"><p>"This is not a cycle waiting to recover. It is a shift demanding a response. <strong>The old playbook is not coming back.</strong>"</p></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 01 ECONOMY -->
+  <div class="section">
+    <div class="sh">
+      <div class="sh-n">01</div>
+      <div class="sh-t">
+        <div class="sh-eye">Global Economy &amp; Interest Rates</div>
+        <h2 class="sh-title">The End of Cheap Money</h2>
+      </div>
+    </div>
+    <p class="lead">From 2020 to 2022, central banks across the world dropped rates to near-zero. Capital was essentially free. Companies borrowed aggressively, hired at scale, and built for permanent compounding growth.</p>
+    <p class="lead">That world ended. To fight inflation, the US Federal Reserve raised rates sharply. Markets expected cuts by end-2025. Then Middle East conflict re-ignited energy prices. By March–April 2026, the Fed held at <strong>3.5%–3.75%</strong>. The era of easy money is not returning soon.</p>
+    <div class="dnrow">
+      <div class="dn r"><span class="dn-n">3.1%</span><span class="dn-l">IMF Global GDP Forecast 2026</span></div>
+      <div class="dn a"><span class="dn-n">2.1%</span><span class="dn-l">US GDP Growth 2026</span></div>
+      <div class="dn t"><span class="dn-n">1.1%</span><span class="dn-l">Eurozone Growth 2026</span></div>
+      <div class="dn k"><span class="dn-n">3.75%</span><span class="dn-l">US Fed Funds Rate Apr 2026</span></div>
+    </div>
+    <div class="pq r"><p><strong>The GTM implication is direct:</strong> when capital is expensive, every purchase faces twice the scrutiny. Buyers look at ROI first, product second. Your pitch can no longer be about growth. It has to be about savings — today, not eventually.</p></div>
+    <ul class="blist r">
+      <li><strong>Raising capital is expensive.</strong> Growth-stage companies can no longer fund expansion on borrowed money.</li>
+      <li><strong>Investors fund only the profitable.</strong> "Future growth potential" is no longer a convincing story. Profitability today is the new requirement.</li>
+      <li><strong>Hiring freezes are widespread.</strong> Companies are not starting new projects or adding headcount speculatively.</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 02 ENERGY -->
+  <div class="section">
+    <div class="sh">
+      <div class="sh-n">02</div>
+      <div class="sh-t">
+        <div class="sh-eye">Energy Markets</div>
+        <h2 class="sh-title">The Middle East Energy Shock</h2>
+      </div>
+    </div>
+    <p class="lead">The conflict around Iran and surrounding regions didn't stay regional. It became a global price event. The reason: the <strong>Strait of Hormuz</strong> — a narrow passage through which 35% of the world's seaborne oil travels every single day.</p>
+    <p class="lead">Shipping disruptions cut daily supply by roughly 10 million barrels. Energy prices surged, and the disinflation the world had been cautiously celebrating went into reverse.</p>
+    <div class="oil-compare">
+      <div class="oil-col then"><span class="oil-year">2025 Average</span><span class="oil-price">$69</span><span class="oil-label">Per barrel (Brent Crude)<br>Disinflation trend intact</span></div>
+      <div class="oil-col now"><span class="oil-year">Early 2026</span><span class="oil-price">$82–86</span><span class="oil-label">Per barrel (Brent Crude)<br>Conflict premium baked in</span></div>
+      <div class="oil-arrow">↑ 20–25% Price Rise · Inflation Returns</div>
+    </div>
+    <div class="pq a"><p>For India, the stakes are particularly high. <strong>We import over 80% of our crude oil.</strong> Every dollar rise in Brent directly pressures the fiscal deficit, the rupee, and consumer prices across every product category.</p></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 03 LAYOFFS -->
+  <div class="section">
+    <div class="sh">
+      <div class="sh-n">03</div>
+      <div class="sh-t">
+        <div class="sh-eye">Labour Markets</div>
+        <h2 class="sh-title">The 2026 Layoff Wave — This One Is Different</h2>
+      </div>
+    </div>
+    <p class="lead">Companies have laid off staff before. The 2023–24 wave was a correction — pandemic-era overhiring being walked back. What is happening in 2026 is something structurally different.</p>
+    <p class="lead">This is not excess being trimmed. This is <strong>AI replacing entire categories of work.</strong> Roles that are disappearing are not vacant — they are being permanently restructured out of existence.</p>
+    <div class="dnrow">
+      <div class="dn r"><span class="dn-n">92K+</span><span class="dn-l">Tech Jobs Gone Jan–May 2026</span></div>
+      <div class="dn a"><span class="dn-n">45K</span><span class="dn-l">April 2026 Alone — Peak Month</span></div>
+      <div class="dn t"><span class="dn-n">65%</span><span class="dn-l">Snap's New Code Written by AI</span></div>
+      <div class="dn k"><span class="dn-n">$700B</span><span class="dn-l">AI Infrastructure Planned Spend 2026</span></div>
+    </div>
+    <div class="pq k"><p>"Companies are cutting employees and <strong>simultaneously investing more than ever</strong> — just in a different direction. Fewer people. More compute. This is capital re-allocation at the largest real-time scale we've ever seen."</p></div>
+    <div class="twocol">
+      <div class="card dark">
+        <h4>Roles that won't come back</h4>
+        <p>Entry and mid-level data analysts. Basic coders handling boilerplate. Generic copywriters. BPO and Tier-1 / Tier-2 customer support. These roles haven't paused — they've been automated away permanently.</p>
+      </div>
+      <div class="card bright">
+        <h4>What's actually in demand</h4>
+        <p>AI Operators — people who can design, manage, quality-check, and iterate on AI systems. Roughly 20% of the workforce. Demand is growing faster than supply can follow. The salary premium is real and accelerating.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 04 INDIA -->
+  <div class="section">
+    <div class="sh">
+      <div class="sh-n">04</div>
+      <div class="sh-t">
+        <div class="sh-eye">India Specific Analysis</div>
+        <h2 class="sh-title">India: Strong Headlines, Real Vulnerability</h2>
+      </div>
+    </div>
+    <p class="lead">India's headline numbers are genuinely strong. A 6.9% GDP growth projection for FY27, contributing 17% of global growth per IMF. Domestic consumption is holding up. Government infrastructure spend is running at scale.</p>
+    <p class="lead">But there is one specific vulnerability that is not getting enough direct attention — and it matters enormously for anyone working in Indian tech, services, or consulting.</p>
+    <div class="india-grid">
+      <div class="ig-card bright"><span class="ig-label">The Genuine Strength</span><span class="ig-stat">6.9%</span><span class="ig-sub">FY27 GDP projection (RBI). Strong domestic consumption. 17% contribution to global growth. Young, rising workforce. One of the highest growth rates in the world.</span></div>
+      <div class="ig-card warn"><span class="ig-label">The Real Vulnerability</span><span class="ig-stat">80%+</span><span class="ig-sub">Crude oil imported — fiscal pressure at $85+/barrel. But more critically: India's IT and BPO cost arbitrage advantage is being erased. An AI agent is now cheaper and faster than an Indian BPO worker.</span></div>
+    </div>
+    <div class="pq t"><p>India has been the world's back-office for two decades. <strong>That moat has been filled in by AI.</strong> The next chapter isn't about competing on cost. It's about competing on expertise, judgment, and trust — things AI can replicate in form but not in substance.</p></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 05 GTM SHIFTS -->
+  <div class="section">
+    <div class="sh">
+      <div class="sh-n">05</div>
+      <div class="sh-t">
+        <div class="sh-eye">GTM Analysis — Where Strategy Lives</div>
+        <h2 class="sh-title">3 Shifts That Change How You Sell</h2>
+      </div>
+    </div>
+    <p class="lead">Understanding macro is only useful if it changes how you operate. Here are three specific shifts — each counterintuitive in some way, each directly actionable for GTM teams and individual sellers.</p>
+
+    <div class="shifts">
+      <!-- SHIFT 1 -->
+      <div class="shift">
+        <div class="shift-n"><span>01</span></div>
+        <div class="shift-c">
+          <div class="shift-eye">Buyer Psychology</div>
+          <h3 class="shift-title">From FOMO to <em>FOMU</em></h3>
+          <p class="shift-body">In 2021, buyers had Fear of Missing Out. If a competitor was adopting a tool, you adopted it too — quickly, without deep scrutiny. Sales cycles were fast and largely emotional.</p>
+          <p class="shift-body">That dynamic has reversed completely. Today's buyer is paralysed by <strong>FOMU — Fear of Messing Up.</strong> Budgets are tight. A wrong decision has consequences. Every purchase now goes through committee, requires documented ROI, and faces multiple rounds of approval.</p>
+          <div class="tn">
+            <div class="tn-side then">
+              <div class="tn-tag">Then — FOMO</div>
+              <div class="tn-head">"Everyone's using it, we can't fall behind."</div>
+              <div class="tn-sub">Fast decisions, competitive buying</div>
+              <ul class="tn-list"><li>Short sales cycles</li><li>Emotional, instinctive decisions</li><li>Growth messaging worked</li></ul>
+            </div>
+            <div class="tn-side now">
+              <div class="tn-tag">Now — FOMU</div>
+              <div class="tn-head">"Budget's tight. One wrong call and it's my problem."</div>
+              <div class="tn-sub">Long cycles, committee sign-offs</div>
+              <ul class="tn-list"><li>Heavy scrutiny on ROI evidence</li><li>Multiple approval layers</li><li>Growth messaging pushes away</li></ul>
+            </div>
+          </div>
+          <div class="pq r"><p><strong>What works now:</strong> "More output from your existing team, without extra hires." / "Measurable cost saving within 3 months." / "Risk-free trial — see results before committing." You're not selling a product. You're selling safety and certainty.</p></div>
+        </div>
+      </div>
+
+      <!-- SHIFT 2 -->
+      <div class="shift">
+        <div class="shift-n"><span>02</span></div>
+        <div class="shift-c">
+          <div class="shift-eye">2026's Most Counterintuitive Insight</div>
+          <h3 class="shift-title">The Human <em>Premium</em></h3>
+          <p class="shift-body">When AI automates everything, human time and attention become rare. Every inbox now has AI-written emails. Every website has an AI chatbot. Every ad has AI-generated copy. The world has become uniformly, smoothly artificial.</p>
+          <p class="shift-body">In that environment, a genuine conversation — one that doesn't feel templated, that responds to you specifically — has become a luxury product. <strong>Human connection is now a differentiator.</strong></p>
+          <div class="pq t"><p>"AI saves money. Human connection closes deals. Both of these are simultaneously true — and the companies that figure out when to deploy which will take market share from everyone else."</p></div>
+          <ul class="blist t">
+            <li><strong>AI for operations:</strong> email drafts, reporting, scheduling, first-pass research, routine communication</li>
+            <li><strong>Human for relationships:</strong> high-stakes calls, discovery conversations, complex negotiations, trust-building</li>
+            <li><strong>Human for judgment:</strong> strategy, ethics, ambiguous decisions, anything culture-dependent</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SHIFT 3 -->
+      <div class="shift">
+        <div class="shift-n"><span>03</span></div>
+        <div class="shift-c">
+          <div class="shift-eye">New Working Model Emerging</div>
+          <h3 class="shift-title">The Rise of the <em>Micro-MNC</em></h3>
+          <p class="shift-body">As large corporate jobs contract, India's skilled talent is building something new. Not startups in the traditional sense. Something leaner and more immediately productive.</p>
+          <div class="micro-def">
+            <div class="md-label">What Is a Micro-MNC?</div>
+            <p>A single skilled professional — a strategist, developer, designer, or consultant — who uses <strong>AI workflows</strong> to deliver the output of a full agency. One person. Five simultaneous clients. Fraction of the overhead. Full quality of output.</p>
+          </div>
+          <div class="twocol">
+            <div class="card"><h4>What they do alone</h4><p>Research, strategy decks, outreach campaigns, client communications, content — all AI-assisted, human-directed. Equivalent to a 5-person agency at one-fifth the cost.</p></div>
+            <div class="card"><h4>Why clients choose them</h4><p>Speed without bureaucracy. One point of accountability. Niche expertise that generalist agencies can't match. Retainer fees well below agency rates.</p></div>
+          </div>
+          <div class="pq a"><p>"India's real hidden economy in 2026 is in the Micro-MNC. These individuals are serving global clients with local overhead — and the model is becoming the template, not the exception."</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 06 PLAYBOOK -->
+  <div class="section">
+    <div class="sh">
+      <div class="sh-n">06</div>
+      <div class="sh-t">
+        <div class="sh-eye">Actionable Framework</div>
+        <h2 class="sh-title">The Playbook: What Works Right Now</h2>
+      </div>
+    </div>
+    <p class="lead">Macro analysis only earns its keep when it changes behaviour. Here is a direct, no-hedge breakdown of what to do differently — split by role.</p>
+    <div class="pb3">
+      <div class="pb-col">
+        <div class="pb-head"><span>For</span><h4>B2B Sellers</h4></div>
+        <div class="pb-body"><ul>
+          <li><strong>Lead with savings, not growth.</strong> Growth messaging is dead in this market. The buyer's question is "what does this save me?" — answer that first.</li>
+          <li><strong>Show ROI in 30–60 days.</strong> Longer payback periods kill deals. The faster the proof, the easier the approval.</li>
+          <li><strong>Reduce perceived risk.</strong> Case studies, pilots, guarantees — they are the price of entry now, not nice-to-haves.</li>
+        </ul></div>
+      </div>
+      <div class="pb-col">
+        <div class="pb-head"><span>For</span><h4>Marketers</h4></div>
+        <div class="pb-body"><ul>
+          <li><strong>Be genuinely human.</strong> In an AI-saturated landscape, real personality and authentic tone are your biggest competitive differentiator.</li>
+          <li><strong>Own non-AI channels.</strong> Voice, community, in-person, video conversations — AI hasn't colonised these yet.</li>
+          <li><strong>Lead with pain, not features.</strong> "The problem you solve" outperforms "the features you have" in every market condition.</li>
+        </ul></div>
+      </div>
+      <div class="pb-col">
+        <div class="pb-head"><span>For</span><h4>Indian Professionals</h4></div>
+        <div class="pb-body"><ul>
+          <li><strong>Stop competing on cost.</strong> That moat is gone. Build specific expertise that's hard to replicate — narrow beats broad now.</li>
+          <li><strong>Build AI fluency.</strong> AI is leverage, not competition. Professionals who master it will have the output of teams.</li>
+          <li><strong>Go direct to global clients.</strong> Work from India, serve the world. The Micro-MNC model is the frame.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="cl-bar"></div>
+  <div class="cl-grid-text">2026</div>
+  <div class="cl-inner">
+    <div class="cl-eye">Final Thought</div>
+    <h2 class="cl-title">2026 is brutal for anyone<br>running <em>a 2021 playbook.</em></h2>
+    <p class="cl-body">The shifts are real: buyers frozen by FOMU, human attention becoming a premium commodity, and skilled individuals building Micro-MNCs that outperform traditional agencies on cost and speed.</p>
+    <p class="cl-body">For those who have actually understood what's changed — <strong>this is the most interesting window of the decade.</strong> Fractured markets consistently reward the credible, the genuinely human, and the operationally agile. That's not motivation. That's what the data shows, across every market correction of the last 30 years.</p>
+    <p class="cl-body">The old moats — cheap labour, broad service offerings, VC-funded growth at any cost — are gone. The new moat is clarity: knowing exactly what you're good at, deploying AI to multiply it, and showing up as a human in a world of bots.</p>
+    <div class="cl-sig">
+      <div><span class="sig-name">Kunal Binjewar</span><span class="sig-role">GTM Strategist &amp; Consultant</span></div>
+      <div class="sig-date">May 2026<br>Original Research</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="f-name">Kunal Binjewar</div>
+  <p>The 2026 Ground Reality Report · GTM Case Study · Original Research</p>
+</footer>
+
+</body>
+</html>
